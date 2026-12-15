@@ -75,6 +75,23 @@ footer{padding:0 0 44px;font-size:14px;color:#6d5138;display:flex;justify-conten
 }
 @media(prefers-reduced-motion:reduce){.cta{transition:none}}
 </style>
+<!-- Meta Pixel: Panificação/Geladinhos -->
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
+document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init','649533029683543');
+fbq('track','PageView');
+fbq('track','ViewContent',{content_name:'Bolo no Pote - Receitas Que Vendem',content_category:'ebook'});
+document.addEventListener('DOMContentLoaded',function(){
+  document.querySelectorAll('a[href*="pay.cakto.com.br"]').forEach(function(a){
+    a.addEventListener('click',function(){fbq('track','InitiateCheckout',{content_name:'Bolo no Pote - Receitas Que Vendem'});});
+  });
+});
+</script>
+<noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=649533029683543&ev=PageView&noscript=1"></noscript>
 </head>
 <body>
 <div class="wrap">
