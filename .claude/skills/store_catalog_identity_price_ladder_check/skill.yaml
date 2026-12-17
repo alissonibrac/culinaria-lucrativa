@@ -1,0 +1,11 @@
+name: "store_catalog_identity_price_ladder_check"
+title: "Catalog Identity and Price Ladder Check"
+description: "Audit a product catalog side by side before calling it complete, checking that every product has its own page identity rather than a reused template, a price set by value and researched market range rather than a uniform catalog default, and no missing page, checkout or cross-sell wiring."
+category: "Business"
+include_in_prompt: true
+amends:
+  skill: store_operations
+  reviewed_revision: 1acdaa119992c91e81c17e1eb179c93b42c8c5a4954b05496fb21cbc8f239835
+skill_improvement:
+  managed: true
+  status: active
