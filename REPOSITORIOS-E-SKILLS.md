@@ -1,0 +1,67 @@
+# Repositórios e skills dos vídeos de referência
+
+Pacote montado em 17/12/2026 com todos os repositórios e skills que vieram dos
+vídeos/Reels enviados até esta data, para usar no Claude Code.
+
+## Como usar no Claude Code
+
+1. Clone este repositório: `git clone https://github.com/alissonibrac/culinaria-lucrativa.git`
+2. Abra o Claude Code na pasta do projeto. As skills já estão em `.claude/skills/`
+   (99 skills), então o Claude Code reconhece automaticamente.
+3. Para atualizar uma skill da fonte original, use os links da tabela abaixo.
+
+## Repositórios de origem
+
+| Repositório | Para que serve | Skills neste pacote |
+|---|---|---|
+| [21st-dev/skill](https://github.com/21st-dev/skill) | Componentes e design 21st.dev | `21st` |
+| [Motionsites-AI/claude-skill](https://github.com/Motionsites-AI/claude-skill) | Sites com design MotionSites | `motionsites-web-builder` |
+| [VoltAgent/awesome-design-md](https://github.com/VoltAgent/awesome-design-md) | Coleção de DESIGN.md de referência | `design-md-references` |
+| [anthropics/skills](https://github.com/anthropics/skills) | Skills oficiais da Anthropic | `frontend-design` |
+| [vercel-labs/agent-skills](https://github.com/vercel-labs/agent-skills) | Skills da Vercel (deploy, diretrizes web) | `deploy-to-vercel`, `web-design-guidelines` |
+| [vercel-labs/skills](https://github.com/vercel-labs/skills) | Instalador de skills (npx skills) | — |
+| [hypit-ai/hypit](https://github.com/hypit-ai/hypit) | Clonar formato de vídeo viral (legendas, cortes, B-roll) | `hypit` |
+| [pbakaus/impeccable](https://github.com/pbakaus/impeccable) | Qualidade de design, anti cara de IA genérica | `impeccable` |
+| [obra/superpowers](https://github.com/obra/superpowers) | Método de trabalho: brainstorm, plano, debug, verificação | `superpowers-brainstorming`, `superpowers-writing-plans`, `superpowers-systematic-debugging`, `superpowers-verification-before-completion` |
+| [jakeschincariol/founder-skill](https://github.com/jakeschincariol/founder-skill) | Decisões de founder: oferta, preço, marketing, lançamento, CFO, board | `founder-board`, `founder-cfo`, `founder-launch`, `founder-marketing`, `founder-offer`, `founder-pricing` |
+| [blader/napkin](https://github.com/blader/napkin) | Caderno de erros e aprendizados do projeto | `napkin` |
+| [coreyhaines31/marketingskills](https://github.com/coreyhaines31/marketingskills) | Marketing: CRO, copy, anúncios, e-mail, preço, social | 20 skills `mkt-*` |
+| [greensock/gsap-skills](https://github.com/greensock/gsap-skills) | Skills oficiais de animação GSAP | `gsap-core`, `gsap-timeline`, `gsap-scrolltrigger`, `gsap-plugins`, `gsap-performance` |
+
+## Skills próprias da Culinária Lucrativa (equipe de agentes)
+
+Também incluídas em `.claude/skills/`, criadas aqui e não vindas de repositório:
+
+- 48 skills `agente-*` (equipe especialista com revisores) + `equipe-culinaria-lucrativa`
+- `ux-leis-checkout`, `comandos-imagem-comida`, `leitura-campanha`
+- `advertising_external_checkout_event_check`, `social_publishing_generated_video_check`,
+  `store_catalog_identity_price_ladder_check`
+
+## Não instalado (decisão registrada)
+
+- Motion Skills (56 skills): fonte não passou na checagem de segurança; reavaliar só
+  por fonte oficial verificada, pacote útil, nunca as 56.
+- Biblioteca de prompts UGC e plugin Buzzy AI: não comprar; prompt-mestre feito em casa.
+
+## Vídeos de referência enviados
+
+Links dos Reels que originaram este pacote e as referências de formato:
+
+- Bolo no Pote, montagem 3 sabores (@cepejulio): enviado como arquivo em 05/12/2026
+- Precificação e conteúdo: página @confeitaria___profissionall (referência escolhida)
+- 5 comandos (Luiz Maedre): vídeo enviado em 07/12/2026
+- 8 agentes (Natan Sousa): vídeo enviado em 14/12/2026
+- Design/deploy (MotionSites, 21st, getdesign, Vercel, frontend-design): vídeos de 14/12/2026
+- Hypit (@fabiojaniolima), plugins (@rafa.artificial), kit iniciante (@emanuelchagas.ai),
+  ferramentas de vídeo IA/GSAP (@igao.ia), VSL (@tafuri): vídeos de 15/12/2026
+- Buzzy AI: https://www.instagram.com/reel/DgKgIUrxjGs/
+- UGC realista com prompt-mestre (Eric Peres): https://www.instagram.com/reel/Dg0pObpBLVW/
+- Motion design, texto palavra por palavra: https://www.instagram.com/reel/DgYcC5wt-PO/
+- Animação por código Three.js (Relatando Histórias): https://www.instagram.com/reel/Dg5xBD3tONJ/
+- Outros Reels salvos no trabalho: DLh37S0Rf8L, DXZ4bhoj6C6, DbGfz7tlPg3, DduzQmOMAm6,
+  DfIeyeXP93z, Dg5QjK8huye, DgP2NVfR1zh, DgYzzwTyw4P, p/Dg6VMmJMSYv
+  (prefixo https://www.instagram.com/reel/)
+
+Os arquivos de vídeo de terceiros não são republicados aqui; ficam os links e o uso
+de cada referência. As 7 imagens de exemplo do MotionSites também ficaram de fora
+deste envio por serem binárias; estão no repositório de origem.
