@@ -1,0 +1,11 @@
+name: "advertising_external_checkout_event_check"
+title: "External Checkout Event and First-Screen Check"
+description: "Trace each ad conversion event to the exact page or system where it fires before choosing an optimization event, walk the external checkout as a customer on a phone before spend, especially when payment happens on a third-party checkout without the pixel or API connection, read results from other authorized sources instead of rerunning a verification-blocked route, and explain what a drawn button in an image creative actually does on tap."
+category: "Business"
+include_in_prompt: true
+amends:
+  skill: advertising_campaigns
+  reviewed_revision: 12b1e7e41cc3ce16e11bb2e87b515bd8e6c0339235fa894b12de2e5fbbcc7b9a
+skill_improvement:
+  managed: true
+  status: active
