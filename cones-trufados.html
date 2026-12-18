@@ -35,10 +35,10 @@ h3{font-size:21px;font-weight:800}
 .vitrine .moldura{background:var(--lilas2);border:4px solid var(--choc);border-radius:26px;overflow:hidden;aspect-ratio:1/1;display:flex;align-items:center;justify-content:center}
 .vitrine img{width:100%;height:100%;object-fit:cover}
 .selo{position:absolute;right:10px;top:-34px;width:112px;text-align:center;filter:drop-shadow(0 6px 8px #2a161055)}
-.selo .bola{background:var(--lilas);color:#fff;border:4px solid var(--choc);border-radius:50% 50% 46% 46%;padding:14px 0 10px;position:relative;z-index:1}
+.selo .bola{background:var(--lilas);color:#fff;border:4px solid var(--choc);border-radius:14px;padding:10px 0 8px;position:relative;z-index:1;transform:rotate(-6deg)}
 .selo .bola small{display:block;font-weight:800;font-size:13px;letter-spacing:.06em}
 .selo .bola b{font-family:'Archivo',sans-serif;font-size:25px;line-height:1;white-space:nowrap}
-.selo .casca{width:0;height:0;margin:-6px auto 0;border-left:38px solid transparent;border-right:38px solid transparent;border-top:64px solid var(--waffle);position:relative}
+.selo .casca{width:70px;height:78px;margin:-4px auto 0;position:relative;clip-path:polygon(0 0,100% 0,50% 100%);background:linear-gradient(180deg,#3a1f14 0 46%,transparent 46%),repeating-linear-gradient(45deg,#c98b3c 0 3px,transparent 3px 11px),repeating-linear-gradient(-45deg,#c98b3c 0 3px,transparent 3px 11px),#e3ad62}
 .cta{display:flex;align-items:center;justify-content:center;width:100%;min-height:66px;background:var(--lilas);color:#fff;text-decoration:none;font-family:'Archivo',sans-serif;font-weight:900;font-size:21px;text-transform:uppercase;letter-spacing:.02em;border-radius:16px;border:4px solid var(--choc);box-shadow:0 7px 0 var(--choc);text-align:center;padding:8px 18px;transition:transform .12s,box-shadow .12s}
 .cta:active{transform:translateY(5px);box-shadow:0 2px 0 var(--choc)}
 .mini{display:flex;justify-content:center;flex-wrap:wrap;gap:4px 16px;margin-top:16px;font-weight:800;font-size:15.5px}
@@ -56,10 +56,17 @@ section.s{padding-top:48px}
 /* 15 sabores em cones */
 .cones{display:grid;grid-template-columns:repeat(3,1fr);gap:18px 8px;margin-top:10px;text-align:center}
 .cone{font-weight:800;font-size:14.5px;line-height:1.2}
-.cone i{display:block;width:60px;margin:0 auto 8px;position:relative;height:96px}
-.cone i:before{content:"";position:absolute;left:0;right:0;top:0;height:34px;border-radius:30px 30px 8px 8px;background:var(--c);border:3px solid var(--choc)}
-.cone i:after{content:"";position:absolute;left:6px;top:30px;width:0;height:0;border-left:24px solid transparent;border-right:24px solid transparent;border-top:64px solid var(--waffle)}
-.cone em{position:absolute;left:5px;top:28px;width:50px;height:8px;background:var(--choc);border-radius:4px;z-index:1;font-style:normal}
+.cone i{display:block;width:62px;height:104px;margin:0 auto 8px;position:relative}
+/* casquinha: banho de chocolate em cima, waffle na ponta */
+.cone i:after{content:"";position:absolute;left:3px;right:3px;top:12px;bottom:0;
+  clip-path:polygon(0 0,100% 0,50% 100%);
+  background:linear-gradient(180deg,#3a1f14 0 46%,transparent 46%),
+    repeating-linear-gradient(45deg,#c98b3c 0 3px,transparent 3px 11px),
+    repeating-linear-gradient(-45deg,#c98b3c 0 3px,transparent 3px 11px),#e3ad62}
+/* tampa reta de recheio */
+.cone i:before{content:"";position:absolute;left:0;right:0;top:4px;height:18px;border-radius:50%;background:var(--c);border:3px solid var(--choc);z-index:1}
+/* decoração em cima */
+.cone em{position:absolute;left:50%;top:-4px;width:16px;height:12px;margin-left:-8px;border-radius:50% 50% 40% 40%;background:var(--t,#3a1f14);border:2px solid var(--choc);z-index:2;font-style:normal}
 /* o que tem */
 .dentro{background:var(--choc);color:var(--creme);border-radius:24px;padding:22px 20px;margin-top:6px}
 .dentro .pg{display:flex;align-items:baseline;gap:10px;border-bottom:2px dashed #fff7ec44;padding-bottom:12px;margin-bottom:12px}
@@ -137,21 +144,21 @@ document.addEventListener('DOMContentLoaded',function(){document.querySelectorAl
 <section class="s box">
   <h2>Os 15 <span class="script" style="color:var(--lilas)">sabores</span></h2>
   <div class="cones">
-    <div class="cone"><i style="--c:#5a3221"><em></em></i>Brigadeiro Tradicional</div>
-    <div class="cone"><i style="--c:#f6ecd8"><em></em></i>Ninho com Nutella</div>
-    <div class="cone"><i style="--c:#d6a56b"><em></em></i>Paçoca Cremosa</div>
-    <div class="cone"><i style="--c:#3e2014"><em></em></i>Brownie com Ganache</div>
-    <div class="cone"><i style="--c:#c98b3c"><em></em></i>Churros</div>
-    <div class="cone"><i style="--c:#e7f0a6"><em></em></i>Limão Siciliano</div>
-    <div class="cone"><i style="--c:#ef7d98"><em></em></i>Morango Gourmet</div>
-    <div class="cone"><i style="--c:#b07a4c"><em></em></i>Kinder Bueno</div>
-    <div class="cone"><i style="--c:#ffffff"><em></em></i>Prestígio</div>
-    <div class="cone"><i style="--c:#e05a7a"><em></em></i>Sensação</div>
-    <div class="cone"><i style="--c:#fff3d6"><em></em></i>Leite Ninho Trufado</div>
-    <div class="cone"><i style="--c:linear-gradient(90deg,#4a2a1c 50%,#fff3d6 50%)"><em></em></i>Dois Amores</div>
-    <div class="cone"><i style="--c:#ffd75e"><em></em></i>Mousse de Maracujá</div>
-    <div class="cone"><i style="--c:#2b2b2b"><em></em></i>Oreo com Brigadeiro Branco</div>
-    <div class="cone"><i style="--c:#6b4430"><em></em></i>Trufa de Café</div>
+    <div class="cone"><i style="--c:#5a3221;--t:#2a1610"><em></em></i>Brigadeiro Tradicional</div>
+    <div class="cone"><i style="--c:#f6ecd8;--t:#5a3221"><em></em></i>Ninho com Nutella</div>
+    <div class="cone"><i style="--c:#d6a56b;--t:#b9854f"><em></em></i>Paçoca Cremosa</div>
+    <div class="cone"><i style="--c:#3e2014;--t:#1f0f09"><em></em></i>Brownie com Ganache</div>
+    <div class="cone"><i style="--c:#c98b3c;--t:#f6e2c0"><em></em></i>Churros</div>
+    <div class="cone"><i style="--c:#e7f0a6;--t:#fff"><em></em></i>Limão Siciliano</div>
+    <div class="cone"><i style="--c:#ef7d98;--t:#d6233f"><em></em></i>Morango Gourmet</div>
+    <div class="cone"><i style="--c:#b07a4c;--t:#fff"><em></em></i>Kinder Bueno</div>
+    <div class="cone"><i style="--c:#ffffff;--t:#3a1f14"><em></em></i>Prestígio</div>
+    <div class="cone"><i style="--c:#e05a7a;--t:#3a1f14"><em></em></i>Sensação</div>
+    <div class="cone"><i style="--c:#fff3d6;--t:#fff"><em></em></i>Leite Ninho Trufado</div>
+    <div class="cone"><i style="--c:linear-gradient(90deg,#4a2a1c 50%,#fff3d6 50%);--t:#fff3d6"><em></em></i>Dois Amores</div>
+    <div class="cone"><i style="--c:#ffd75e;--t:#3a1f14"><em></em></i>Mousse de Maracujá</div>
+    <div class="cone"><i style="--c:#2b2b2b;--t:#111"><em></em></i>Oreo com Brigadeiro Branco</div>
+    <div class="cone"><i style="--c:#6b4430;--t:#3a1f14"><em></em></i>Trufa de Café</div>
   </div>
   <a class="cta" href="https://pay.cakto.com.br/39kwiza_350719" style="margin-top:30px">Quero vender cone trufado</a>
 </section>
