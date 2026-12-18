@@ -113,3 +113,9 @@ clothes in an amazing professional style 9:16 without any mistake".
 Regras da casa: partir das fotos reais conferidas, logo/estampa fiéis em
 todos os quadros, legenda grande com nome/preço/atacado, rotular modelo IA
 quando houver pessoa gerada. Bom para lançar coleção/lote novo.
+
+Prompt de imagem POV (referência: Reel @jonathan.barbosa05, feito no Muse):
+> Crie uma imagem POV mostrando essa roupa sem ninguém vestindo ela, num
+> fundo UGC com mãos ajeitando ela, formato 9:16.
+Depois animar em vídeo POV UGC de 10s vertical. Na nossa casa o vídeo sai
+COM som/narração e legenda grande (o do Reel saiu sem fala e sem música).
