@@ -102,3 +102,14 @@ Regras: vertical 9:16, movimento real das mãos tocando gola/manga/estampa,
 logo/estampa fiéis durante todo o clipe (conferir quadros), som/narração ou
 trilha, legenda grande. Um vídeo por produto para TikTok Shop/Instagram/
 WhatsApp; nunca apresentar como filmagem real da peça.
+
+## Vídeo runway UGC (referência: Reel @incrediblegraphics.in)
+
+Comando `/runwayugc`: 3-4 peças juntas num vídeo vertical 9:16 estilo
+passarela/showcase em estúdio escuro, peças em cabide ou manequim,
+close-ups rápidos nos detalhes (logo, estampa, gola), trilha energética,
+cortes no ritmo. Prompt base do Reel: "Make a /runwayugc video of these
+clothes in an amazing professional style 9:16 without any mistake".
+Regras da casa: partir das fotos reais conferidas, logo/estampa fiéis em
+todos os quadros, legenda grande com nome/preço/atacado, rotular modelo IA
+quando houver pessoa gerada. Bom para lançar coleção/lote novo.
