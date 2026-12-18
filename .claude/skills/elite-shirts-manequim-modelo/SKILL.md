@@ -70,3 +70,21 @@ export GEMINI_API_KEY=...   # só no ambiente, nunca no chat/repo
 python3 scripts/gerar.py manequim foto-original.jpg img/gNOVO.webp
 python3 scripts/gerar.py modelo   foto-original.jpg img/mNOVO.webp
 ```
+
+## Comandos (referência: Reel @gabrielalvess.cc, 2026-11-15)
+
+Adaptados dos comandos de roupa do Reel "Comandos secretos ChatGPT | Roupas".
+Comando é atalho de prompt: quem gera é a ferramenta de imagem ligada.
+
+- `/ghost-model` — foto da peça vira apresentação profissional em modelo
+  (nosso campo `modelo`) ou manequim fantasma (campo `ghost`), a partir da
+  foto real, com a conferência de logo/estampa desta skill.
+- `/lookbook` — várias peças da coleção numa apresentação única de catálogo
+  (grade limpa, fundo claro, nome/preço por peça). Bom para divulgação no
+  WhatsApp/Instagram; usar só fotos já conferidas do site.
+- `/fashion-campaign` — imagem de campanha lifestyle/editorial com a peça
+  vestida, cenário e luz de campanha. Rotular como imagem de IA quando for
+  modelo gerado; nunca apresentar como foto real do produto.
+- `/product-variants` — todas as cores do mesmo modelo numa imagem só,
+  grade alinhada, mesma luz e enquadramento. Conferir cada cor contra a
+  foto real correspondente antes de publicar.
