@@ -1,0 +1,72 @@
+---
+name: elite-shirts-manequim-modelo
+description: Gerar manequim fantasma e foto de modelo IA das camisetas Elite Shirts a partir da foto real, mantendo cor, logo e estampa fiéis, com conferência antes de publicar. Use para completar os campos ghost e modelo das variantes do site elite-shirts.vercel.app.
+---
+
+# Elite Shirts — manequim fantasma e modelo IA
+
+## Verdade sobre a ferramenta
+
+Skill é instrução, não gera imagem sozinha. Para gerar é preciso uma
+ferramenta/modelo de imagem ligado ao agente, nesta ordem de preferência:
+
+1. **Gemini (Nano Banana) via API** — edita a foto real, melhor fidelidade
+   de logo/estampa. Chave gratuita no Google AI Studio, guardada SÓ em
+   variável de ambiente `GEMINI_API_KEY` (nunca no chat, nunca no repo).
+   Script pronto: `scripts/gerar.py` nesta skill.
+2. **Canva** (conector/MCP), se o domínio estiver liberado no ambiente.
+3. **Pollinations.ai** — grátis e sem chave, mas é texto→imagem: NÃO edita
+   a foto real, então inventa logo/estampa. Não usar para produto com marca.
+
+Sem nenhuma dessas, o agente não gera: ele prepara prompt, fila e QA, e a
+geração fica com quem tem a ferramenta (ex.: Muse).
+
+## Entrada obrigatória
+
+Foto real da camiseta (pasta CAMISETAS do Drive ou `img/` do site).
+Nunca gerar sem referência: logo de marca inventado é defeito eliminatório.
+
+## Prompt mestre — manequim fantasma (ghost)
+
+> Transform this exact t-shirt photo into a ghost mannequin product shot:
+> the same shirt floating in the shape of an invisible torso, front view,
+> clean light studio background, soft shadow below. Keep the exact same
+> color, fabric texture, collar, tag, logo and print — do not redraw,
+> move, resize or "improve" the logo/print. Remove hanger, table, props
+> and background. Vertical 3:4 composition, shirt centered, full garment
+> visible including sleeves and hem.
+
+## Prompt mestre — modelo IA
+
+> Show a person wearing this exact t-shirt, front view, clean light studio
+> background, natural pose, face cropped or neutral. Keep the exact same
+> shirt color, collar, logo and print — do not redraw, move, resize or
+> "improve" the logo/print. Vertical 3:4 composition. This is an
+> illustrative AI model photo.
+
+## Conferência antes de publicar (obrigatória, uma a uma)
+
+- Logo/estampa idênticos à foto real: texto legível, posição e tamanho iguais.
+- Cor igual à da foto (comparar lado a lado), gola e etiqueta coerentes.
+- Manequim: sem cabide, sem mão, sem corpo, camisa inteira visível.
+- Modelo: mãos/rosto sem deformação, camisa sem distorção no peito.
+- Reprovou: regenerar uma vez; reprovou de novo, deixar pendente e anotar.
+  Nunca publicar logo errado achando que "passa".
+
+## Saída e integração no site
+
+- Manequim: `img/g<hash>.webp` 900x1200 + thumb `img/g<hash>-sm.webp` 480w.
+  Atualizar campo `ghost` da variante nos dados embutidos do index.html.
+- Modelo IA: `img/m<hash>.webp` 900x1200 + thumb `-sm`. Campo `modelo`.
+- Recomprimir acima de 95 KB (limite de upload do conector Vercel).
+- Zoom do site já mostra Manequim → Foto original → Modelo IA quando os
+  campos estão preenchidos; card alterna Foto/Manequim.
+- Lotes pequenos, conferindo cada imagem; registrar progresso e pendências.
+
+## Uso do script (Gemini)
+
+```bash
+export GEMINI_API_KEY=...   # só no ambiente, nunca no chat/repo
+python3 scripts/gerar.py manequim foto-original.jpg img/gNOVO.webp
+python3 scripts/gerar.py modelo   foto-original.jpg img/mNOVO.webp
+```
