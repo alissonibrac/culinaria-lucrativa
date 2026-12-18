@@ -88,3 +88,17 @@ Comando é atalho de prompt: quem gera é a ferramenta de imagem ligada.
 - `/product-variants` — todas as cores do mesmo modelo numa imagem só,
   grade alinhada, mesma luz e enquadramento. Conferir cada cor contra a
   foto real correspondente antes de publicar.
+
+## Vídeo POV em manequim (referência: Reel @airon.ia)
+
+Fluxo: foto real da peça → imagem limpa da camiseta em manequim (nosso
+`ghost`/`modelo`) → vídeo curto POV a partir dessa imagem.
+
+Prompt de vídeo (do Reel, adaptar por peça):
+> Vídeo POV, mãos masculinas passam sobre a peça de roupa e mostram os
+> detalhes como gola e tecido, de forma rápida e dinâmica.
+
+Regras: vertical 9:16, movimento real das mãos tocando gola/manga/estampa,
+logo/estampa fiéis durante todo o clipe (conferir quadros), som/narração ou
+trilha, legenda grande. Um vídeo por produto para TikTok Shop/Instagram/
+WhatsApp; nunca apresentar como filmagem real da peça.
