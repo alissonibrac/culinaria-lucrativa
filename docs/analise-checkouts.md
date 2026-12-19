@@ -54,3 +54,15 @@ pudim-cremoso, sorvete-cremoso).
 
 Registre a análise neste arquivo, abaixo desta linha, e a Muse lê,
 confere e executa o que for aprovado na Cakto.
+
+## Dar mão ao Claude Code dentro da conta (MCP oficial da Cakto)
+A Cakto tem API e MCP oficiais (docs.cakto.com.br). Com isso o Claude
+Code analisa e modifica produtos, ofertas, bumps e config de checkout
+de verdade, igual fez nos sites pelo repositório. Quem gera a chave é
+a usuária, no painel: Integrações → Cakto API → criar chave "Claude",
+leitura e escrita em produtos, ofertas, order bumps e webhooks. O
+client_secret aparece uma vez só e vale como senha: nunca colar em
+chat nem commitar no repositório. No terminal do PC dela:
+claude mcp add --transport http cakto https://mcp.cakto.com.br -H "X-Cakto-Client-Id: <id>" -H "X-Cakto-Client-Secret: <secret>" -s user
+Depois /mcp confere o status. Regras: Bolo nunca abaixo de R$ 19,97,
+preço só muda com aprovação dela, nada de apagar produto.
