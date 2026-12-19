@@ -60,7 +60,7 @@ A Cakto tem API e MCP oficiais (docs.cakto.com.br). Com isso o Claude
 Code analisa e modifica produtos, ofertas, bumps e config de checkout
 de verdade, igual fez nos sites pelo repositório. Quem gera a chave é
 a usuária, no painel: Integrações → Cakto API → criar chave "Claude",
-leitura e escrita em produtos, ofertas, order bumps e webhooks. O
+leitura e escrita só em produtos, ofertas e order bumps; webhooks não são necessários para ajuste de checkout, permissão mínima. O
 client_secret aparece uma vez só e vale como senha: nunca colar em
 chat nem commitar no repositório. No terminal do PC dela:
 claude mcp add --transport http cakto https://mcp.cakto.com.br -H "X-Cakto-Client-Id: <id>" -H "X-Cakto-Client-Secret: <secret>" -s user
