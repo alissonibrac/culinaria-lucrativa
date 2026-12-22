@@ -65,3 +65,15 @@ Links dos Reels que originaram este pacote e as referências de formato:
 Os arquivos de vídeo de terceiros não são republicados aqui; ficam os links e o uso
 de cada referência. As 7 imagens de exemplo do MotionSites também ficaram de fora
 deste envio por serem binárias; estão no repositório de origem.
+## ECC — registrado em 22/12/2026 (ainda não instalado)
+
+- [affaan-m/ECC](https://github.com/affaan-m/ECC) — pacote gratuito MIT de agentes,
+  skills, hooks, regras e memória para Claude Code/Codex (planejar, testar, revisar
+  o próprio trabalho). Origem: Reel @eduaguiar.ai `DhQVIgetE_v` (22/12/2026).
+- Instalação oficial, um método só, nunca empilhar: `npx ecc-universal@2.2.3 setup`
+  ou, dentro do Claude Code, `/plugin marketplace add https://github.com/affaan-m/ECC`
+  + `/plugin install ecc@ecc`. Requer Node.js 18+, Git e Claude Code 2.1+.
+- Só fontes oficiais (repo affaan-m/ECC, npm `ecc-universal`/`ecc-agentshield`,
+  plugin `ecc@ecc`, ecc.tools); cópias de terceiros podem ter malware.
+- Uso: SIPI e Precifica Certo, instalação seletiva, sem duplicar a equipe de
+  48 agentes; regras do projeto (CLAUDE.md/skills da casa) vencem as do ECC.
