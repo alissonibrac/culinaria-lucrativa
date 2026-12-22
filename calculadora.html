@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Precifica Certo — Culinária Lucrativa</title>
+<meta name="description" content="Descubra o custo real, o preço mínimo sem prejuízo e o preço certo dos seus doces, no celular.">
+<meta name="theme-color" content="#4a1020">
+<link rel="manifest" href="calculadora-manifest.webmanifest">
+<link rel="icon" href="calculadora-icone.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="calculadora-icone-192.png">
+<style>
+:root{--vinho:#4a1020;--vinho2:#6b1830;--dourado:#a97b14;--creme:#fdfaf0;--papel:#fffdf7;--texto:#2b1608;--muted:#5d4633;--verde:#14662a;--ambar:#8a5a00;--vermelho:#b3261e;--borda:#cbb488}
+*{box-sizing:border-box}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--creme);color:var(--texto);font-size:18px;line-height:1.45;padding-bottom:132px}
+header{background:linear-gradient(160deg,var(--vinho),var(--vinho2));color:#fff;padding:28px 18px 22px;text-align:center;border-bottom:4px solid var(--dourado)}
+header .marca{letter-spacing:.14em;text-transform:uppercase;font-size:15px;color:#f3d98b;font-weight:700}
+header h1{margin:6px 0 4px;font-size:clamp(30px,7vw,44px);line-height:1.12}
+header p{margin:0 auto;max-width:580px;color:#f7e8d5;font-size:19px}
+main{max-width:900px;margin:0 auto;padding:16px 14px 40px}
+.card{background:var(--papel);border:1px solid var(--borda);border-radius:18px;padding:18px;margin:16px 0;box-shadow:0 2px 10px rgba(74,16,32,.07)}
+h2{font-size:24px;margin:0 0 6px;color:var(--vinho)}h3{font-size:20px;margin:18px 0 8px;color:var(--vinho)}
+.ajuda{color:var(--muted);font-size:17px;margin:0 0 12px}
+label{display:block;font-weight:650;margin:14px 0 5px}
+input,select{width:100%;min-height:52px;font-size:19px;padding:12px;border:2px solid var(--borda);border-radius:12px;background:#fff;color:var(--texto)}
+input:focus,select:focus,button:focus-visible{outline:4px solid var(--vinho);outline-offset:2px;border-color:var(--vinho)}
+input[aria-invalid="true"]{border-color:var(--vermelho);background:#fdf1f0}
+.erro-campo{color:var(--vermelho);font-weight:700;font-size:16px;margin:4px 0 0;display:none}
+.erro-campo.mostra{display:block}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
+@media(max-width:560px){.grid{grid-template-columns:1fr}}
+.fichas{display:flex;gap:10px;overflow-x:auto;padding:6px 2px 14px;-webkit-overflow-scrolling:touch}
+.ficha-btn{flex:0 0 auto;min-height:50px;border:2px solid var(--vinho);background:#fff;border-radius:999px;padding:11px 18px;font-size:17px;font-weight:700;color:var(--vinho);cursor:pointer}
+.ficha-btn[aria-pressed="true"]{background:var(--vinho);color:#fff}
+.ing{border:1px solid var(--borda);border-radius:14px;padding:14px;margin:12px 0;background:#fff}
+.ing .grid{grid-template-columns:1fr 1fr}
+@media(max-width:560px){.ing .grid{grid-template-columns:1fr}}
+.custo-ing{font-weight:800;color:var(--vinho);margin-top:10px;font-size:18px}
+button.acao{background:var(--vinho);color:#fff;border:0;border-radius:14px;padding:15px 20px;font-size:18px;font-weight:800;cursor:pointer;width:100%;min-height:56px;margin:8px 0}
+button.sec{background:#fff;color:var(--vinho);border:2px solid var(--vinho)}
+button.mini{width:auto;min-height:48px;padding:10px 16px;font-size:16px;border-radius:10px}
+button.perigo{background:#fff;color:var(--vermelho);border:2px solid var(--vermelho)}
+.presets{display:flex;gap:10px;flex-wrap:wrap;margin:8px 0}
+.preset{min-height:52px;border:2px solid var(--vinho);background:#fff;color:var(--vinho);border-radius:14px;padding:10px 16px;font-size:17px;font-weight:700;cursor:pointer}
+.preset[aria-pressed="true"]{background:var(--vinho);color:#fff}
+.resultados{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:560px){.resultados{grid-template-columns:1fr}}
+.res{border-radius:16px;padding:16px;background:#fbf3df;border:1px solid var(--borda)}
+.res.destaque{background:var(--vinho);color:#fff;border-color:var(--vinho)}
+.res .rotulo{font-size:16px;font-weight:700;text-transform:uppercase;letter-spacing:.04em}
+.res .valor{font-size:36px;font-weight:900;line-height:1.15}
+.alerta{border-radius:14px;padding:16px;font-weight:800;font-size:19px;margin:14px 0;display:none}
+.alerta.erro{display:block;background:#fdecea;color:var(--vermelho);border:2px solid var(--vermelho)}
+.alerta.ambar{display:block;background:#fff4d6;color:var(--ambar);border:2px solid var(--ambar)}
+.alerta.ok{display:block;background:#e6f4ea;color:var(--verde);border:2px solid var(--verde)}
+.barra-linha{display:grid;grid-template-columns:150px 1fr 92px;gap:10px;align-items:center;margin:8px 0;font-size:17px}
+.barra{height:22px;background:#f0e3c8;border-radius:8px;overflow:hidden}
+.barra>div{height:100%;background:var(--dourado)}
+.barra-linha .num{text-align:right;font-weight:800}
+.canais{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+@media(max-width:640px){.canais{grid-template-columns:1fr}}
+.canal{border:2px solid var(--borda);border-radius:16px;padding:14px;background:#fff;text-align:center}
+.canal.ativo{border-color:var(--vinho);background:#fbf3df}
+.canal .valor{font-size:30px;font-weight:900;color:var(--vinho)}
+table{width:100%;border-collapse:collapse;font-size:18px}
+th,td{text-align:left;padding:11px 6px;border-bottom:1px solid var(--borda)}
+td.num,th.num{text-align:right}
+#barraFixa{position:fixed;left:0;right:0;bottom:0;background:var(--vinho);color:#fff;padding:12px 16px;display:flex;justify-content:space-between;gap:12px;align-items:center;z-index:20;border-top:3px solid var(--dourado)}
+#barraFixa .v{font-size:24px;font-weight:900}
+@media(max-width:420px){#barraFixa{padding:10px}#barraFixa .v{font-size:19px}#barraFixa button{padding:8px 10px;font-size:15px}}
+#barraFixa button{background:#fff;color:var(--vinho);border:0;border-radius:12px;min-height:50px;padding:10px 18px;font-size:17px;font-weight:800;cursor:pointer}
+#toast{position:fixed;left:14px;right:14px;bottom:104px;background:#2b1608;color:#fff;border-radius:14px;padding:14px 16px;display:none;z-index:30;font-size:17px}
+#toast.mostra{display:flex;justify-content:space-between;gap:12px;align-items:center}
+#toast button{background:#f3d98b;border:0;border-radius:10px;min-height:46px;padding:8px 16px;font-weight:800;font-size:16px;cursor:pointer}
+#salvo{color:var(--muted);font-size:16px;text-align:center}
+.rodape{text-align:center;color:var(--muted);font-size:16px;padding:10px}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media print{
+ body{padding:0;background:#fff}
+ header,main>*:not(#cardapioCliente),#barraFixa,#toast{display:none!important}
+ #cardapioCliente{box-shadow:none;border:0;margin:0}
+ .nao-imprime{display:none!important}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="marca">Culinária Lucrativa</div>
+  <h1>Precifica Certo</h1>
+  <p>Descubra quanto custa de verdade, o preço mínimo sem prejuízo e o preço certo para vender com lucro.</p>
+</header>
+<main>
+  <p id="salvo" role="status">Suas fichas ficam salvas neste aparelho.</p>
+  <p class="ajuda" style="text-align:center">Para instalar como aplicativo: no Android, toque em ⋮ e “Instalar app”; no iPhone, Compartilhar → “Adicionar à Tela de Início”. Depois funciona sem internet.</p>
+
+  <section class="card" aria-labelledby="t-loja"><details>
+    <summary style="font-size:24px;font-weight:800;color:var(--vinho);cursor:pointer;min-height:48px" id="t-loja">Sua loja e suas regras (toque para abrir)</summary>
+    <p class="ajuda">Vale para todas as fichas. Ajuste uma vez e esqueça.</p>
+    <div class="grid">
+      <div><label for="lojaNome">Nome da sua loja (vai no cardápio da cliente)</label><input id="lojaNome" type="text" autocomplete="off" placeholder="Ex.: Doces da Ana"></div>
+      <div><label for="lojaWhats">Seu WhatsApp (vai no cardápio)</label><input id="lojaWhats" type="tel" autocomplete="off" placeholder="(11) 99999-9999"></div>
+      <div><label for="valorHora">Quanto vale sua hora de trabalho (R$)</label><input id="valorHora" type="text" inputmode="decimal"></div>
+      <div><label for="metaMes">Meta de lucro por mês (R$, opcional)</label><input id="metaMes" type="text" inputmode="decimal"></div>
+    </div>
+    <p style="font-weight:650;margin:14px 0 5px" id="rotuloMargem">Quanto quer sobrar de cada venda, além do seu tempo?</label>
+    <div class="presets" role="group" aria-labelledby="rotuloMargem">
+      <button class="preset" type="button" data-margem="20">Sobrar R$ 2 de cada R$ 10</button>
+      <button class="preset" type="button" data-margem="30">Sobrar R$ 3 de cada R$ 10</button>
+      <button class="preset" type="button" data-margem="40">Sobrar R$ 4 de cada R$ 10</button>
+    </div>
+    <div class="grid">
+      <div><label for="margem">Ou digite a margem (% do preço)</label><input id="margem" type="text" inputmode="decimal"></div>
+      <div><label for="canal">Onde você vende mais</label>
+        <select id="canal">
+          <option value="pix">Pix / dinheiro (venda direta)</option>
+          <option value="cartao">Cartão (maquininha ou link)</option>
+          <option value="ifood">iFood / aplicativo de entrega</option>
+        </select></div>
+      <div><label for="taxaPix">Taxa do Pix (%)</label><input id="taxaPix" type="text" inputmode="decimal"></div>
+      <div><label for="taxaCartao">Taxa do cartão (%) — confira seu plano</label><input id="taxaCartao" type="text" inputmode="decimal"></div>
+      <div><label for="taxaIfood">Taxa do iFood (%) — confira seu plano</label><input id="taxaIfood" type="text" inputmode="decimal"></div>
+      <div><label for="taxaFixa">Taxa fixa por unidade vendida (R$, se tiver)</label><input id="taxaFixa" type="text" inputmode="decimal"></div>
+    </div>
+  </details></section>
+
+  <section class="card" aria-labelledby="t-fichas">
+    <h2 id="t-fichas">1. Escolha a ficha</h2>
+    <p class="ajuda">As fichas vêm com preços de referência de mercado. Troque pelos preços da sua cidade.</p>
+    <div class="fichas" id="listaFichas" role="group" aria-label="Fichas de produtos"></div>
+    <div class="grid">
+      <button class="acao sec" id="btnDuplicar" type="button">Duplicar esta ficha</button>
+      <button class="acao sec" id="btnNova" type="button">Nova ficha em branco</button>
+    </div>
+    <label for="nomeFicha">Nome do produto</label>
+    <input id="nomeFicha" type="text" autocomplete="off">
+  </section>
+
+  <section class="card" aria-labelledby="t-ing">
+    <h2 id="t-ing">2. Ingredientes da fornada</h2>
+    <p class="ajuda">Diga quanto você usa, com a unidade, e quanto custa a embalagem que você compra. O app converte grama, quilo, ml e litro sozinho.</p>
+    <div id="ingredientes"></div>
+    <button class="acao sec" id="btnAddIng" type="button">+ Adicionar ingrediente</button>
+    <div class="grid">
+      <div><label for="rendimento">Quantas unidades a fornada rende</label><input id="rendimento" type="text" inputmode="numeric"><p class="erro-campo" id="erro-rendimento">Digite quantas unidades a fornada rende (pelo menos 1).</p></div>
+      <div><label for="embalagem">Embalagem por unidade (R$)</label><input id="embalagem" type="text" inputmode="decimal"></div>
+      <div><label for="overhead">Gás e energia (% sobre ingredientes + embalagem)</label><input id="overhead" type="text" inputmode="decimal"></div>
+      <div><label for="perda">Perda e desperdício (%)</label><input id="perda" type="text" inputmode="decimal"></div>
+      <div><label for="minutos">Minutos de trabalho na fornada</label><input id="minutos" type="text" inputmode="numeric"></div>
+      <div><label for="precoAtual">Preço que você cobra hoje (R$)</label><input id="precoAtual" type="text" inputmode="decimal"></div>
+    </div>
+  </section>
+
+  <section class="card" id="resultado" aria-labelledby="t-res">
+    <h2 id="t-res">3. Resultado</h2>
+    <div class="alerta" id="alerta" role="status" aria-live="polite"></div>
+    <p class="sr-only" id="resumoSR" aria-live="polite"></p>
+    <div class="resultados">
+      <div class="res"><div class="rotulo">Custo estimado por unidade</div><div class="valor" id="rCusto">—</div><div>ingredientes, embalagem, gás/energia, perda e seu tempo</div></div>
+      <div class="res"><div class="rotulo">Preço mínimo sem prejuízo</div><div class="valor" id="rMinimo">—</div><div>abaixo disso, você paga para trabalhar</div></div>
+      <div class="res destaque"><div class="rotulo">Preço certo sugerido</div><div class="valor" id="rSugerido">—</div><div id="rSugeridoDetalhe"></div></div>
+      <div class="res"><div class="rotulo">Lucro no seu preço atual</div><div class="valor" id="rLucro">—</div><div id="rLucroDetalhe"></div></div>
+    </div>
+    <h3>Para onde vai cada real do custo</h3>
+    <div id="composicao"></div>
+    <h3>Preço certo em cada canal</h3>
+    <div class="canais" id="canais"></div>
+    <p class="ajuda" id="equilibrio" style="margin-top:14px"></p>
+  </section>
+
+  <section class="card" id="cardapioCliente" aria-labelledby="t-cardapio">
+    <h2 id="t-cardapio" class="nao-imprime">Cardápio da cliente</h2>
+    <p class="ajuda nao-imprime">Só nome e preço. Seu custo e seu lucro nunca aparecem aqui. O preço é o sugerido para venda direta no Pix; confira antes de enviar, principalmente se você cobra outro valor hoje.</p>
+    <p id="cardapioLoja" style="font-weight:800;font-size:20px;color:var(--vinho)"></p>
+    <table><caption class="sr-only">Cardápio de preços para clientes</caption>
+      <thead><tr><th scope="col">Produto</th><th scope="col" class="num">Preço</th></tr></thead>
+      <tbody id="corpoCardapio"></tbody></table>
+    <p id="cardapioWhats" style="font-weight:700"></p>
+    <div class="grid nao-imprime">
+      <button class="acao" id="btnCompartilhar" type="button">Compartilhar cardápio</button>
+      <button class="acao sec" id="btnImprimir" type="button">Imprimir / salvar PDF</button>
+    </div>
+  </section>
+
+  <section class="card" aria-labelledby="t-backup">
+    <h2 id="t-backup">Suas fichas em segurança</h2>
+    <p class="ajuda">Baixe uma cópia para não perder nada ao trocar de celular. Para voltar, é só importar o arquivo.</p>
+    <div class="grid">
+      <button class="acao sec" id="btnExportar" type="button">Baixar cópia das fichas</button>
+      <button class="acao sec" id="btnImportar" type="button">Importar cópia</button>
+    </div>
+    <input id="arquivoImportar" type="file" accept="application/json" class="sr-only" aria-label="Arquivo de cópia das fichas">
+    <button class="acao perigo" id="btnExcluir" type="button">Excluir esta ficha</button>
+    <button class="acao sec" id="btnRestaurar" type="button">Restaurar fichas de referência</button>
+  </section>
+  <p class="rodape">Precifica Certo — Culinária Lucrativa. Preço pela conta, não pelo achismo.</p>
+</main>
+
+<div id="barraFixa"><div>Preço certo<br><span class="v" id="barraSugerido">—</span></div><div>Mínimo<br><span class="v" id="barraMinimo">—</span></div><button type="button" id="btnVerResultado">Ver resultado</button></div>
+<div id="toast"><span id="toastTexto"></span><button type="button" id="toastDesfazer">Desfazer</button></div>
+
+<script>
+"use strict";
+const CHAVE="precifica-certo-v2";
+const fmt=new Intl.NumberFormat("pt-BR",{style:"currency",currency:"BRL"});
+const moeda=v=>isFinite(v)?fmt.format(v):"—";
+function parseBR(v){
+  if(typeof v==="number")return v;
+  let s=String(v??"").trim().replace(/[R$\s]/g,"");
+  if(!s)return NaN;
+  if(/^-?\d{1,3}(\.\d{3})+$/.test(s))s=s.replace(/\./g,"");
+  else if(s.includes(","))s=s.replace(/\./g,"").replace(",",".");
+  const n=parseFloat(s);return isFinite(n)?n:NaN;
+}
+const ing=(nome,qtd,unidade,preco,tamanho,unidadeEmb)=>({nome,qtd,unidade,preco,tamanho,unidadeEmb});
+const base=(nome,rendimento,embalagem,precoAtual,minutos,ingredientes)=>({nome,rendimento,embalagem,precoAtual,minutos,overhead:10,perda:5,ingredientes});
+function fichasPadrao(){return [
+ base("Bombom de uva verde na travessa",1,6.50,95,60,[ing("Uva verde",600,"g",18,1,"kg"),ing("Leite condensado",2,"un",6.50,1,"un"),ing("Creme de leite",2,"un",3.50,1,"un"),ing("Chocolate meio amargo",300,"g",32,1,"kg"),ing("Leite em pó",100,"g",28,800,"g")]),
+ base("Copo da Felicidade",10,1.80,18,50,[ing("Leite condensado",3,"un",6.50,1,"un"),ing("Creme de leite",3,"un",3.50,1,"un"),ing("Chocolate",400,"g",32,1,"kg"),ing("Morango",500,"g",22,1,"kg"),ing("Brownie ou bolo",500,"g",20,1,"kg")]),
+ base("Bolo no Pote (250 ml)",10,1.20,13,45,[ing("Farinha de trigo",500,"g",5.50,1,"kg"),ing("Açúcar",400,"g",4.80,1,"kg"),ing("Chocolate em pó",150,"g",18,500,"g"),ing("Leite condensado",2,"un",6.50,1,"un"),ing("Creme de leite",2,"un",3.50,1,"un"),ing("Ovos",6,"un",18,30,"un")]),
+ base("Açaí na Garrafinha (300 ml)",10,1.50,15,30,[ing("Açaí",2,"kg",28,1,"kg"),ing("Leite condensado",1,"un",6.50,1,"un"),ing("Leite em pó",200,"g",28,800,"g"),ing("Granola",300,"g",24,1,"kg")]),
+ base("Geladinho Gourmet",20,0.35,6,40,[ing("Leite",2,"L",5.50,1,"L"),ing("Leite condensado",2,"un",6.50,1,"un"),ing("Creme de leite",1,"un",3.50,1,"un"),ing("Sabor / chocolate",200,"g",18,500,"g")]),
+ base("Cone Trufado Gourmet",12,0.90,10,50,[ing("Casquinha de cone",12,"un",14,24,"un"),ing("Chocolate para banhar",400,"g",32,1,"kg"),ing("Leite condensado",2,"un",6.50,1,"un"),ing("Creme de leite",1,"un",3.50,1,"un")]),
+ base("Brownie Gourmet",12,1.00,9,40,[ing("Chocolate meio amargo",300,"g",32,1,"kg"),ing("Manteiga",200,"g",12,500,"g"),ing("Açúcar",300,"g",4.80,1,"kg"),ing("Farinha de trigo",150,"g",5.50,1,"kg"),ing("Ovos",4,"un",18,30,"un"),ing("Chocolate em pó",60,"g",18,500,"g")]),
+ base("Pudim Cremoso no Pote",10,1.20,12,35,[ing("Leite condensado",2,"un",6.50,1,"un"),ing("Leite",800,"ml",5.50,1,"L"),ing("Ovos",6,"un",18,30,"un"),ing("Açúcar para calda",200,"g",4.80,1,"kg")]),
+ base("Sorvete Cremoso no Pote",10,1.20,12,30,[ing("Creme de leite fresco ou chantilly",1,"L",16,1,"L"),ing("Leite condensado",2,"un",6.50,1,"un"),ing("Sabor / fruta",400,"g",20,1,"kg")])
+];}
+const configPadrao=()=>({lojaNome:"",lojaWhats:"",valorHora:15,margem:30,canal:"pix",taxaPix:0,taxaCartao:4.99,taxaIfood:23,taxaFixa:0,metaMes:1000});
+function estadoPadrao(){return{versao:2,config:configPadrao(),fichas:fichasPadrao(),atual:0}}
+function sanear(e){
+  const p=estadoPadrao();if(!e||typeof e!=="object")return p;
+  e.config={...p.config,...(e.config||{})};
+  if(!Array.isArray(e.fichas)||!e.fichas.length)e.fichas=p.fichas;
+  e.fichas=e.fichas.map((f,i)=>({...base("Produto "+(i+1),10,1,10,30,[]),...f,
+    ingredientes:(Array.isArray(f.ingredientes)?f.ingredientes:[])
+      .filter(x=>x&&typeof x==="object")
+      .map(x=>({nome:String(x.nome||""),qtd:x.qtd??0,unidade:["g","kg","ml","L","un"].includes(x.unidade)?x.unidade:"g",
+        preco:x.preco??0,tamanho:x.tamanho??1,unidadeEmb:["g","kg","ml","L","un"].includes(x.unidadeEmb)?x.unidadeEmb:"kg"}))}));
+  if(!["pix","cartao","ifood"].includes(e.config.canal))e.config.canal="pix";
+  e.atual=Math.min(Math.max(0,e.atual|0),e.fichas.length-1);return e;
+}
+let estado;
+try{estado=sanear(JSON.parse(localStorage.getItem(CHAVE)))}catch(e){estado=estadoPadrao()}
+const $=id=>document.getElementById(id);
+const ficha=()=>estado.fichas[estado.atual];
+const cfg=()=>estado.config;
+function salvar(){
+  try{localStorage.setItem(CHAVE,JSON.stringify(estado));
+    $("salvo").textContent="Salvo neste aparelho às "+new Date().toLocaleTimeString("pt-BR",{hour:"2-digit",minute:"2-digit"})+". Baixe uma cópia de vez em quando.";
+  }catch(e){$("salvo").textContent="⚠️ Não consegui salvar neste aparelho. Baixe uma cópia das fichas agora."}
+}
+const FATOR={g:1,kg:1000,ml:1,L:1000,un:1};
+const DIM={g:"peso",kg:"peso",ml:"volume",L:"volume",un:"unidade"};
+function custoIng(i){
+  const q=parseBR(i.qtd),p=parseBR(i.preco),t=parseBR(i.tamanho);
+  if(!String(i.nome||"").trim()||!(q>0)||!(p>0)||!(t>0)||DIM[i.unidade]!==DIM[i.unidadeEmb])return NaN;
+  return (q*FATOR[i.unidade])/(t*FATOR[i.unidadeEmb])*p;
+}
+function cfgNum(c){return parseBR(cfg()[c])}
+function configValida(){
+  const c=cfg();
+  const nums=["valorHora","margem","taxaPix","taxaCartao","taxaIfood","taxaFixa"].map(k=>parseBR(c[k]));
+  if(!nums.every(v=>isFinite(v)&&v>=0))return false;
+  if(parseBR(c.margem)>=100)return false;
+  if(["taxaPix","taxaCartao","taxaIfood"].some(k=>parseBR(c[k])>=100))return false;
+  if(parseBR(c.margem)+Math.max(parseBR(c.taxaPix),parseBR(c.taxaCartao),parseBR(c.taxaIfood))>=100)return false;
+  return true;
+}
+function taxaDe(canal){const c=cfg();return parseBR(canal==="cartao"?c.taxaCartao:canal==="ifood"?c.taxaIfood:c.taxaPix)/100}
+function calcular(f,canal){
+  const custos=f.ingredientes.map(custoIng);
+  const rend=parseBR(f.rendimento);
+  const valido=configValida()&&f.ingredientes.length>0&&custos.every(isFinite)&&rend>=1&&[f.embalagem,f.overhead,f.perda,f.minutos].every(v=>parseBR(v)>=0);
+  if(!valido)return{valido:false};
+  const ingFornada=custos.reduce((a,b)=>a+b,0);
+  const ingUnit=ingFornada/rend, emb=parseBR(f.embalagem);
+  const overheadUnit=(ingUnit+emb)*parseBR(f.overhead)/100;
+  const perdaUnit=(ingUnit+emb+overheadUnit)*parseBR(f.perda)/100;
+  const tempoUnit=cfgNum("valorHora")*(parseBR(f.minutos)/60)/rend;
+  const custo=ingUnit+emb+overheadUnit+perdaUnit+tempoUnit;
+  const t=taxaDe(canal||cfg().canal),m=cfgNum("margem")/100,fixa=cfgNum("taxaFixa")||0;
+  const minimo=t<1?(custo+fixa)/(1-t):Infinity;
+  const denom=1-m-t;
+  const sugerido=denom>0?(custo+fixa)/denom:Infinity;
+  const preco=parseBR(f.precoAtual);
+  const lucro=(isFinite(preco)&&preco>0)?preco*(1-t)-fixa-custo:NaN;
+  const margemReal=isFinite(preco)&&preco>0?lucro/preco*100:NaN;
+  return{valido:true,ingFornada,ingUnit,emb,overheadUnit,perdaUnit,tempoUnit,custo,minimo,sugerido,preco,lucro,lucroFornada:lucro*rend,margemReal,taxa:t,rend};
+}
+function precoBonito(v){
+  if(!isFinite(v))return Infinity;
+  const opcoes=[Math.ceil(v),Math.floor(v)+0.90];
+  if(opcoes[1]<v)opcoes[1]+=1;
+  return Math.min(...opcoes.filter(x=>x>=v));
+}
+const UNIDADES=[["g","gramas (g)"],["kg","quilo (kg)"],["ml","ml"],["L","litro (L)"],["un","unidade/lata/caixa"]];
+function opcoesUnidade(sel){return UNIDADES.map(([v,r])=>`<option value="${v}"${v===sel?" selected":""}>${r}</option>`).join("")}
+function desenharFichas(comRolagem=true){
+  const caixa=$("listaFichas");caixa.innerHTML="";
+  estado.fichas.forEach((f,i)=>{
+    const b=document.createElement("button");b.type="button";b.className="ficha-btn";
+    b.textContent=f.nome||"Sem nome";b.setAttribute("aria-pressed",i===estado.atual?"true":"false");
+    b.onclick=()=>{estado.atual=i;salvar();desenharTudo()};
+    caixa.appendChild(b);
+    if(comRolagem&&i===estado.atual)b.scrollIntoView({block:"nearest",inline:"center"});
+  });
+}
+let removido=null;
+function desenharIngredientes(){
+  const caixa=$("ingredientes");caixa.innerHTML="";
+  ficha().ingredientes.forEach((item,i)=>{
+    const div=document.createElement("div");div.className="ing";
+    div.innerHTML=`
+     <label for="ing${i}nome">Ingrediente</label><input id="ing${i}nome" data-campo="nome" type="text">
+     <div class="grid">
+      <div><label for="ing${i}qtd">Quanto uso na fornada</label><input id="ing${i}qtd" data-campo="qtd" type="text" inputmode="decimal"></div>
+      <div><label for="ing${i}un">Unidade do que uso</label><select id="ing${i}un" data-campo="unidade">${opcoesUnidade(item.unidade)}</select></div>
+      <div><label for="ing${i}preco">Preço da embalagem que compro (R$)</label><input id="ing${i}preco" data-campo="preco" type="text" inputmode="decimal"></div>
+      <div><label for="ing${i}tam">Tamanho dessa embalagem</label><input id="ing${i}tam" data-campo="tamanho" type="text" inputmode="decimal"></div>
+      <div><label for="ing${i}unemb">Unidade da embalagem</label><select id="ing${i}unemb" data-campo="unidadeEmb">${opcoesUnidade(item.unidadeEmb)}</select></div>
+     </div>
+     <p class="erro-campo" id="ing${i}erro">Confira este ingrediente: quantidade, preço e tamanho da embalagem precisam estar preenchidos, com unidades que combinam (grama com quilo, ml com litro).</p>
+     <div class="custo-ing" id="ing${i}custo"></div>
+     <button type="button" class="acao sec mini">Remover ingrediente</button>`;
+    div.querySelector("button").setAttribute("aria-label","Remover "+(item.nome||"ingrediente"));
+    div.querySelectorAll("[data-campo]").forEach(inp=>{
+      const campo=inp.dataset.campo;inp.value=item[campo];
+      inp.addEventListener("input",()=>{item[campo]=inp.value;salvar();atualizarResultado()});
+      inp.addEventListener("change",()=>{item[campo]=inp.value;salvar();atualizarResultado()});
+    });
+    div.querySelector("button").onclick=()=>{
+      removido={item,index:i};ficha().ingredientes.splice(i,1);salvar();desenharIngredientes();atualizarResultado();
+      $("toastTexto").textContent="Ingrediente removido.";$("toast").className="mostra";
+      setTimeout(()=>$("toast").className="",6000);
+    };
+    caixa.appendChild(div);
+  });
+}
+$("toastDesfazer").onclick=()=>{
+  if(removido){ficha().ingredientes.splice(removido.index,0,removido.item);removido=null;salvar();desenharIngredientes();atualizarResultado()}
+  $("toast").className="";
+};
+const camposFicha=["rendimento","embalagem","overhead","perda","minutos","precoAtual"];
+const camposCfg=["lojaNome","lojaWhats","valorHora","metaMes","margem","taxaPix","taxaCartao","taxaIfood","taxaFixa"];
+function desenharCampos(){
+  $("nomeFicha").value=ficha().nome;
+  camposFicha.forEach(c=>$(c).value=ficha()[c]);
+  camposCfg.forEach(c=>{const v=cfg()[c];$(c).value=(typeof v==="number")?String(v).replace(".",","):v});
+  $("canal").value=cfg().canal;
+  document.querySelectorAll(".preset").forEach(b=>b.setAttribute("aria-pressed",parseBR(cfg().margem)===parseBR(b.dataset.margem)?"true":"false"));
+}
+let ultimoAlerta="",timerSR=null;
+function atualizarResultado(){
+  const f=ficha(),r=calcular(f);
+  // validação visual dos ingredientes
+  f.ingredientes.forEach((item,i)=>{
+    const ok=isFinite(custoIng(item));
+    const erro=$("ing"+i+"erro"),custoEl=$("ing"+i+"custo");
+    if(erro)erro.className="erro-campo"+(ok?"":" mostra");
+    ["nome","qtd","preco","tam"].forEach(k=>{const el=$("ing"+i+k);if(el){el.setAttribute("aria-invalid",ok?"false":"true");el.setAttribute("aria-describedby","ing"+i+"erro")}});
+    if(custoEl)custoEl.textContent=ok?"Custo na fornada: "+moeda(custoIng(item)):"Custo na fornada: confira os números acima";
+  });
+  ["valorHora","margem","taxaPix","taxaCartao","taxaIfood","taxaFixa"].forEach(k=>{
+    const v=parseBR(cfg()[k]);$(k).setAttribute("aria-invalid",(isFinite(v)&&v>=0)?"false":"true");
+  });
+  const rendOk=parseBR(f.rendimento)>=1;
+  $("rendimento").setAttribute("aria-invalid",rendOk?"false":"true");
+  $("erro-rendimento").className="erro-campo"+(rendOk?"":" mostra");
+  const alerta=$("alerta");
+  if(!r.valido){
+    ["rCusto","rMinimo","rSugerido","rLucro","barraSugerido","barraMinimo"].forEach(id=>$(id).textContent="—");
+    $("rSugeridoDetalhe").textContent="";$("rLucroDetalhe").textContent="";
+    alerta.className="alerta ambar";
+    alerta.textContent=configValida()?"Ficha incompleta: confira os campos marcados em vermelho para ver o preço certo.":"Confira suas regras: valor da hora, margem e taxas precisam estar preenchidos, sem número negativo, e margem + taxa abaixo de 100%.";
+    $("composicao").innerHTML="";$("canais").innerHTML="";$("equilibrio").textContent="";
+  }else{
+    $("rCusto").textContent=moeda(r.custo);
+    $("rMinimo").textContent=moeda(r.minimo);
+    const bonito=precoBonito(r.sugerido);
+    $("rSugerido").textContent=moeda(bonito);
+    $("rSugeridoDetalhe").textContent=isFinite(r.sugerido)
+      ?`conta exata ${moeda(r.sugerido)}, arredondado para cima. Sobram ${cfgNum("margem")}% de cada venda, além do seu tempo.`
+      :"margem + taxa passam de 100%: diminua a margem ou a taxa.";
+    $("barraSugerido").textContent=moeda(bonito);$("barraMinimo").textContent=moeda(r.minimo);
+    $("rLucro").textContent=isFinite(r.lucro)?moeda(r.lucro)+" / un":"—";
+    $("rLucroDetalhe").textContent=isFinite(r.lucro)
+      ?`${moeda(r.lucroFornada)} por fornada · margem real de ${r.margemReal.toFixed(0)}%`:"digite o preço que você cobra hoje";
+    if(isFinite(r.preco)&&r.preco>0&&r.preco<r.minimo){
+      alerta.className="alerta erro";
+      alerta.textContent=`⚠️ A ${moeda(r.preco)} você perde ${moeda(Math.abs(r.lucro))} por unidade. O mínimo sem prejuízo é ${moeda(r.minimo)}.`;
+    }else if(isFinite(r.preco)&&r.preco>0&&r.preco<r.sugerido){
+      alerta.className="alerta ambar";
+      alerta.textContent=`Você lucra ${moeda(r.lucro)} por unidade, mas sua margem real é ${r.margemReal.toFixed(0)}% e você queria ${cfgNum("margem")}%. O preço certo é ${moeda(bonito)}.`;
+    }else if(isFinite(r.preco)&&r.preco>0){
+      alerta.className="alerta ok";
+      alerta.textContent=`✅ A ${moeda(r.preco)} você lucra ${moeda(r.lucro)} por unidade, já pagando ingredientes, embalagem, gás/energia, perda, taxa e o seu tempo.`;
+    }else{alerta.className="alerta";alerta.textContent=""}
+    const partes=[["Ingredientes",r.ingUnit],["Embalagem",r.emb],["Gás e energia",r.overheadUnit],["Perda",r.perdaUnit],["Seu tempo",r.tempoUnit]];
+    $("composicao").innerHTML=partes.map(([nome,v])=>{
+      const pct=r.custo>0?Math.round(v/r.custo*100):0;
+      return `<div class="barra-linha"><span>${nome} (${pct}%)</span><div class="barra"><div style="width:${pct}%"></div></div><span class="num">${moeda(v)}</span></div>`;
+    }).join("");
+    const nomes={pix:"Pix / direto",cartao:"Cartão",ifood:"iFood"};
+    $("canais").innerHTML=Object.keys(nomes).map(c=>{
+      const rc=calcular(f,c);
+      return `<div class="canal${cfg().canal===c?" ativo":""}"><div>${nomes[c]}</div><div class="valor">${moeda(precoBonito(rc.sugerido))}</div><div>mínimo ${moeda(rc.minimo)}</div></div>`;
+    }).join("");
+    const meta=parseBR(cfg().metaMes);
+    $("equilibrio").textContent=(isFinite(meta)&&meta>0&&isFinite(r.lucro)&&r.lucro>0)
+      ?`Para lucrar ${moeda(meta)} por mês neste produto, venda cerca de ${Math.ceil(meta/r.lucro)} unidades por mês (${Math.ceil(meta/r.lucro/26)} por dia de trabalho).`
+      :"";
+    clearTimeout(timerSR);
+    timerSR=setTimeout(()=>{$("resumoSR").textContent=`Preço certo ${moeda(bonito)}, mínimo ${moeda(r.minimo)}, custo ${moeda(r.custo)}.`},900);
+  }
+  // cardápio da cliente: só nome e preço
+  $("cardapioLoja").textContent=cfg().lojaNome||"Cardápio";
+  $("cardapioWhats").textContent=cfg().lojaWhats?("Pedidos pelo WhatsApp: "+cfg().lojaWhats):"";
+  const corpo=$("corpoCardapio");corpo.innerHTML="";
+  estado.fichas.forEach(fx=>{
+    const rx=calcular(fx,"pix");
+    if(!rx.valido)return;
+    const tr=document.createElement("tr");
+    const td1=document.createElement("td");td1.textContent=fx.nome||"Sem nome";
+    const td2=document.createElement("td");td2.className="num";
+    td2.innerHTML="<strong></strong>";td2.firstChild.textContent=rx.valido?moeda(precoBonito(rx.sugerido)):"—";
+    tr.append(td1,td2);corpo.appendChild(tr);
+  });
+}
+function desenharTudo(){desenharFichas();desenharCampos();desenharIngredientes();atualizarResultado()}
+$("nomeFicha").addEventListener("input",e=>{ficha().nome=e.target.value;salvar();desenharFichas(false);atualizarResultado()});
+camposFicha.forEach(c=>$(c).addEventListener("input",e=>{ficha()[c]=e.target.value;salvar();atualizarResultado()}));
+camposCfg.forEach(c=>$(c).addEventListener("input",e=>{
+  const v=e.target.value;
+  cfg()[c]=v;
+  salvar();atualizarResultado();
+  document.querySelectorAll(".preset").forEach(b=>b.setAttribute("aria-pressed",parseBR(cfg().margem)===parseBR(b.dataset.margem)?"true":"false"));
+}));
+$("canal").addEventListener("change",e=>{cfg().canal=e.target.value;salvar();atualizarResultado()});
+document.querySelectorAll(".preset").forEach(b=>b.onclick=()=>{
+  cfg().margem=parseBR(b.dataset.margem);$("margem").value=cfg().margem;salvar();desenharCampos();atualizarResultado();
+});
+$("btnAddIng").onclick=()=>{
+  ficha().ingredientes.push(ing("",0,"g",0,1,"kg"));salvar();desenharIngredientes();atualizarResultado();
+  const novo=$("ing"+(ficha().ingredientes.length-1)+"nome");if(novo){novo.focus();novo.scrollIntoView({block:"center"})}
+};
+$("btnDuplicar").onclick=()=>{
+  const copia=JSON.parse(JSON.stringify(ficha()));copia.nome=(ficha().nome||"Produto")+" (cópia)";
+  estado.fichas.splice(estado.atual+1,0,copia);estado.atual++;salvar();desenharTudo();
+};
+$("btnNova").onclick=()=>{
+  estado.fichas.push(base("Meu produto",10,1,10,30,[ing("",0,"g",0,1,"kg")]));
+  estado.atual=estado.fichas.length-1;salvar();desenharTudo();$("nomeFicha").focus();
+};
+$("btnExcluir").onclick=()=>{
+  if(estado.fichas.length<=1){alert("Você precisa de pelo menos uma ficha.");return}
+  if(!confirm("Excluir a ficha \""+(ficha().nome||"Sem nome")+"\"?"))return;
+  estado.fichas.splice(estado.atual,1);estado.atual=Math.max(0,estado.atual-1);salvar();desenharTudo();
+};
+$("btnRestaurar").onclick=()=>{
+  if(!confirm("Voltar às 9 fichas de referência? Suas fichas atuais serão apagadas. Baixe uma cópia antes, se quiser guardar."))return;
+  const config=cfg();estado=estadoPadrao();estado.config=config;salvar();desenharTudo();
+};
+$("btnImprimir").onclick=()=>window.print();
+$("btnVerResultado").onclick=()=>$("resultado").scrollIntoView({block:"start"});
+$("btnCompartilhar").onclick=async()=>{
+  const linhas=estado.fichas.filter(fx=>calcular(fx,"pix").valido).map(fx=>{
+    const rx=calcular(fx,"pix");
+    return `• ${fx.nome||"Sem nome"}: ${moeda(precoBonito(rx.sugerido))}`;
+  });
+  const titulo=cfg().lojaNome?("Cardápio — "+cfg().lojaNome):"Cardápio";
+  const texto=titulo+"\n"+linhas.join("\n")+(cfg().lojaWhats?("\nPedidos pelo WhatsApp: "+cfg().lojaWhats):"");
+  if(navigator.share){
+    try{await navigator.share({title:titulo,text:texto});return}
+    catch(e){if(e&&e.name==="AbortError")return}
+  }
+  try{await navigator.clipboard.writeText(texto);alert("Cardápio copiado. É só colar no WhatsApp.")}
+  catch(e){alert(texto)}
+};
+$("btnExportar").onclick=()=>{
+  const blob=new Blob([JSON.stringify(estado,null,2)],{type:"application/json"});
+  const a=document.createElement("a");a.href=URL.createObjectURL(blob);
+  a.download="precifica-certo-fichas.json";a.click();URL.revokeObjectURL(a.href);
+};
+$("btnImportar").onclick=()=>$("arquivoImportar").click();
+$("arquivoImportar").addEventListener("change",async e=>{
+  const arq=e.target.files[0];if(!arq)return;
+  try{
+    const dados=JSON.parse(await arq.text());
+    const valido=dados&&Array.isArray(dados.fichas)&&dados.fichas.length>0&&
+      dados.fichas.every(f=>f&&typeof f.nome==="string"&&Array.isArray(f.ingredientes));
+    if(!valido)throw new Error("invalido");
+    if(!confirm("Importar "+dados.fichas.length+" fichas e substituir as atuais? Baixe uma cópia antes se quiser guardar as de hoje."))return;
+    estado=sanear(dados);salvar();desenharTudo();alert("Fichas importadas com sucesso.");
+  }catch(err){alert("Esse arquivo não é uma cópia válida do Precifica Certo. Suas fichas atuais não foram mexidas.")}
+  e.target.value="";
+});
+if("serviceWorker" in navigator&&location.protocol.startsWith("http")){
+  navigator.serviceWorker.register("calculadora-sw.js").catch(()=>{});
+}
+desenharTudo();salvar();
+</script>
+</body>
+</html>
