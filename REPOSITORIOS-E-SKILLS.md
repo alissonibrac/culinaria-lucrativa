@@ -77,3 +77,19 @@ deste envio por serem binárias; estão no repositório de origem.
   plugin `ecc@ecc`, ecc.tools); cópias de terceiros podem ter malware.
 - Uso: SIPI e Precifica Certo, instalação seletiva, sem duplicar a equipe de
   48 agentes; regras do projeto (CLAUDE.md/skills da casa) vencem as do ECC.
+## Nemotron 3 Ultra — registrado em 23/12/2026 (ainda não instalado)
+
+- Modelo aberto da NVIDIA (`nvidia/nemotron-3-ultra-550b-a55b`, 550B/55B ativos,
+  contexto até 1M tokens, OpenMDW-1.1) com endpoint gratuito de teste em
+  https://build.nvidia.com/nvidia/nemotron-3-ultra-550b-a55b — API compatível
+  com OpenAI em `https://integrate.api.nvidia.com/v1`, chave `NVIDIA_API_KEY`.
+  Origem: Reel @patrickndf `DhTCUbWiohG` (23/12/2026); não comentar "ULTRA".
+- Uso via OpenCode (docs oficiais opencode.ai/docs/providers): conta e chave em
+  build.nvidia.com, depois `/connect` → NVIDIA → colar a chave → `/models`.
+- Letra miúda: serviço gratuito é trial (teste/avaliação, sem produção) e
+  entrada/saída são registradas para melhorar produtos/modelos da NVIDIA.
+  Limite de taxa varia por modelo/carga, sem teto diário oficial publicado;
+  "50 pedidos/dia" do Reel não confirmado como limite da NVIDIA.
+- Regra da casa: reserva para tarefa simples sem sigilo quando o limite apertar;
+  nunca SIPI, dado da fábrica, chave ou dado de cliente; não substitui o
+  Claude Code. Chave, se um dia criada, só pela usuária e só no terminal dela.
