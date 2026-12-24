@@ -109,3 +109,19 @@ deste envio por serem binárias; estão no repositório de origem.
   ligar no PC da fábrica. Uso: páginas da Culinária Lucrativa, checkout como
   cliente, Precifica Certo e telas do SIPI sem dado real da empresa.
 - Nada instalado ainda: registro apenas, instalação é no PC dela, com decisão dela.
+## MCP Hotmart oficial — registrado em 23/12/2026 (ainda não instalado)
+
+- Conexão oficial da Hotmart para IA (Central de Ajuda Hotmart, help.hotmart.com,
+  artigo "MCP Hotmart"): Claude Desktop, ChatGPT Desktop e outros clientes MCP.
+  Consulta vendas, assinaturas, produtos, alunos e comissões; ações como criar
+  cupons pedem confirmação antes de executar. Gratuito para produtor.
+  Origem: pergunta dela em 23/12/2026 (conexão direta Hotmart–Claude).
+- **Não edita visual nem layout de checkout** — personalização de checkout continua
+  pelo navegador. Uso para nós: leitura rápida de vendas/produtos no Claude do PC.
+- Instalação no PC dela, quando ela decidir: baixar `hotmart.mcpb` da página
+  oficial do MCP Hotmart e instalar como extensão no Claude Desktop (Windows
+  também precisa de Node.js); chave criada por ela em Ferramentas > Ver todas >
+  Credenciais Hotmart > Criar credencial > MCP Hotmart > Claude.
+- Regras da casa: chave só na extensão, nunca em chat nem em repositório (chave
+  que passar por chat está queimada: revogar e gerar outra); evitar conectores
+  de terceiros para Hotmart. Nada criado nem instalado ainda: registro apenas.
