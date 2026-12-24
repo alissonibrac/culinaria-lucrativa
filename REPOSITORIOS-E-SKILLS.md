@@ -93,3 +93,19 @@ deste envio por serem binárias; estão no repositório de origem.
 - Regra da casa: reserva para tarefa simples sem sigilo quando o limite apertar;
   nunca SIPI, dado da fábrica, chave ou dado de cliente; não substitui o
   Claude Code. Chave, se um dia criada, só pela usuária e só no terminal dela.
+## Playwright MCP — registrado em 23/12/2026 (ainda não instalado)
+
+- [microsoft/playwright-mcp](https://github.com/microsoft/playwright-mcp) — servidor
+  MCP oficial da Microsoft que dá um navegador próprio ao Claude Code, separado do
+  Chrome da usuária: abrir páginas, clicar, tirar print e conferir site/página/
+  checkout como cliente. Origem: pergunta dela em 23/12/2026 (navegador para o
+  Claude Code); comando conferido na fonte oficial (`microsoft/playwright`,
+  seção Playwright MCP).
+- Comando pronto para rodar no PC dela, quando ela decidir:
+  `claude mcp add playwright npx @playwright/mcp@latest`
+  (requer Node.js; conferir a versão exigida no README oficial na hora de instalar).
+- Regras da casa: nunca usar perfil logado com conta da fábrica/SIPI nesse
+  navegador; Claude in Chrome (extensão da Anthropic, usa o Chrome logado) não
+  ligar no PC da fábrica. Uso: páginas da Culinária Lucrativa, checkout como
+  cliente, Precifica Certo e telas do SIPI sem dado real da empresa.
+- Nada instalado ainda: registro apenas, instalação é no PC dela, com decisão dela.
